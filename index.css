@@ -1,0 +1,296 @@
+* {
+  font-family: "Open Sans", sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 1em;
+}
+
+h2,
+h3,
+li {
+  font-family: "Aleo", serif;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+p {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  margin-top: 0;
+  color: #5a5a5a;
+}
+
+ul {
+  padding: 0.3em 1em;
+  margin: 0;
+}
+
+li {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+img {
+  width: 100%;
+}
+
+.meta-info {
+  font-size: 13px;
+}
+
+.divider {
+  color: #dbdbdb;
+}
+
+.time {
+  color: #5a5a5a;
+}
+
+.category {
+  color: #222;
+}
+
+.live {
+  color: #bb1919;
+  font-weight: 700;
+  margin-right: 0.25em;
+}
+
+.icon {
+  height: 13px;
+  width: 13px;
+  display: inline-block;
+  margin-bottom: -2px;
+  filter: invert(32%) sepia(8%) saturate(0%) hue-rotate(174deg) brightness(93%)
+    contrast(74%);
+}
+
+/* 
+Need help? Visit this page: https://scrimba.com/links/bbc-news-solo-project-hints 
+
+WRITE YOUR CODE BELOW 👇
+*/
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25em;
+  grid-template-areas:
+    "featured featured featured featured featured featured featured featured featured sidebar sidebar sidebar"
+    "sub      sub      sub      sub      sub      sub      sub      sub      sub      sidebar sidebar sidebar"
+    "card-1   card-1   card-1   card-2   card-2   card-2   card-3   card-3   card-3   card-4  card-4  card-4";
+}
+
+.featured-article {
+  grid-area: featured;
+}
+
+.second-row {
+  grid-area: sub;
+}
+
+.regular-article:nth-of-type(3) {
+  grid-area: sidebar;
+}
+
+.regular-article:nth-of-type(4) {
+  grid-area: card-1;
+}
+
+.regular-article:nth-of-type(5) {
+  grid-area: card-2;
+}
+
+.regular-article:nth-of-type(6) {
+  grid-area: card-3;
+}
+
+.regular-article:nth-of-type(7) {
+  grid-area: card-4;
+}
+
+.featured-article {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1.25em;
+  align-items: start;
+}
+
+.featured-article-text {
+  grid-column: span 3;
+}
+
+.featured-article-img {
+  grid-column: span 6;
+}
+
+/* Give regular article images a consistent frame */
+.regular-article > img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Make the featured image fill its column cleanly */
+.featured-article-img img {
+  height: 100%;
+  max-height: 290px;
+  object-fit: cover;
+}
+
+/* Push metadata to the bottom of each regular card so rows align */
+.regular-article {
+  display: flex;
+  flex-direction: column;
+}
+
+.regular-article .meta-info {
+  margin-top: auto;
+}
+
+.grid {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.second-row {
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 0.75em;
+}
+
+/* Featured headline & body spacing */
+.featured-article h2 {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 0.65em;
+}
+
+.featured-article p {
+  margin-bottom: 1em;
+}
+
+/* Regular card headings & paragraphs */
+.regular-article h3 {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 0.65em;
+  margin-bottom: 0.45em;
+}
+
+.regular-article p {
+  margin-bottom: 0.65em;
+}
+
+/* Keep sidebar ("New highspeed railway announced") meta close to its paragraph */
+.regular-article:nth-of-type(3) {
+  display: block;
+}
+
+.regular-article:nth-of-type(3) .meta-info {
+  margin-top: 0.4em;
+}
+
+/* Keep bottom row cards aligned at the bottom */
+.regular-article:nth-of-type(n + 4) .meta-info {
+  margin-top: auto;
+  padding-top: 0.25em;
+}
+
+/* Fine-tune metadata spacing */
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  line-height: 1;
+}
+
+.live {
+  margin-right: 0.2em;
+}
+
+/* Tablet & medium screens */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-areas:
+      "featured featured featured featured featured featured featured featured featured featured featured featured"
+      "sub      sub      sub      sub      sub      sub      sub      sub      sub      sub      sub      sub"
+      "sidebar  sidebar  sidebar  sidebar  sidebar  sidebar  card-1   card-1   card-1   card-1   card-1   card-1"
+      "card-2   card-2   card-2   card-2   card-3   card-3   card-3   card-3   card-4   card-4   card-4   card-4";
+  }
+
+  .featured-article {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .featured-article-text {
+    grid-column: span 5;
+  }
+
+  .featured-article-img {
+    grid-column: span 7;
+  }
+
+  .regular-article:nth-of-type(3) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .regular-article:nth-of-type(3) .meta-info {
+    margin-top: auto;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "featured"
+      "sub"
+      "sidebar"
+      "card-1"
+      "card-2"
+      "card-3"
+      "card-4";
+  }
+
+  .featured-article {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-article-text,
+  .featured-article-img {
+    grid-column: 1;
+  }
+
+  .featured-article-img {
+    order: -1;
+  }
+
+  .featured-article-img img {
+    max-height: 220px;
+  }
+
+  .featured-article h2 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+}
